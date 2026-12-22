@@ -2,6 +2,8 @@
 
 Connects your AI assistant to your [Hipcall](https://www.hipcall.com) account and teaches it five jobs.
 
+> **Preview:** this version is new and still being tested with real accounts. If something looks wrong, check it in Hipcall and tell us at [help.hipcall.com](https://help.hipcall.com).
+
 | Skill | Try asking |
 | --- | --- |
 | Daily call brief | "Who do I still need to call back?" |
