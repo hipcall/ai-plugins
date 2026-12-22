@@ -2,7 +2,27 @@
 
 Plugins that connect AI assistants such as Claude and ChatGPT to [Hipcall](https://www.hipcall.com).
 
-The first plugin is in preparation. Install instructions will appear here when it is ready.
+| Plugin | What it does |
+| --- | --- |
+| [hipcall](hipcall) | Ask about your calls, contacts, tasks and deals, and draft help articles |
+
+To install the `hipcall` plugin in Claude Code:
+
+```
+/plugin install hipcall --marketplace hipcall/ai-plugins
+```
+
+The [plugin's page](hipcall) explains what you need, what it can do and what happens to your data.
+
+## For contributors
+
+```
+node scripts/check.mjs                      # both package formats agree, skills use real tools
+node --test scripts/check.test.mjs          # tests of the check itself
+claude plugin validate ./hipcall --strict
+```
+
+[hipcall/evals](hipcall/evals/README.md) explains how to test the skills with a model.
 
 ## License
 

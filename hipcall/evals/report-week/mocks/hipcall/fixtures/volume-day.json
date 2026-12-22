@@ -1,0 +1,40 @@
+{
+  "period": "last_7_days",
+  "from": "2026-12-09T00:00:00",
+  "to": "2026-12-15T23:59:59",
+  "group_by": "day",
+  "timezone": "Europe/London",
+  "series": [
+    {
+      "bucket": "2026-12-09T00:00:00",
+      "inbound": 17,
+      "outbound": 11,
+      "total": 28
+    },
+    {
+      "bucket": "2026-12-10T00:00:00",
+      "inbound": 19,
+      "outbound": 12,
+      "total": 31
+    },
+    {
+      "bucket": "2026-12-11T00:00:00",
+      "inbound": 16,
+      "outbound": 10,
+      "total": 26
+    },
+    {
+      "bucket": "2026-12-14T00:00:00",
+      "inbound": 31,
+      "outbound": 21,
+      "total": 52
+    },
+    {
+      "bucket": "2026-12-15T00:00:00",
+      "inbound": 8,
+      "outbound": 5,
+      "total": 13
+    }
+  ],
+  "total_calls": 150
+}
