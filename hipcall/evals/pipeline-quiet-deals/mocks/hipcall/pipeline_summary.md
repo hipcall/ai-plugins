@@ -51,9 +51,8 @@ type: fixed
    "lost": 0
   }
  ],
- "by_state": [
-  {
-   "state": "waiting",
+ "by_state": {
+  "waiting": {
    "deals": 14,
    "amounts": [
     {
@@ -63,7 +62,7 @@ type: fixed
     }
    ]
   }
- ],
+ },
  "total_deals": 14,
  "totals": [
   {

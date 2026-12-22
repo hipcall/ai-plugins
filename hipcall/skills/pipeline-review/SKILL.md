@@ -14,9 +14,11 @@ description: Reviews open Hipcall deals by stage and finds the ones that need at
 
 A deal is **quiet** when it has no activity in the last 14 days. The feed starts on 4 November 2026. If a deal has no activity at all, say "no activity since at least 4 November 2026", not "never".
 
+**Amounts per stage:** in `pipeline_summary`, a stage's `amounts` include its won and lost deals. When a stage has any, use only its `open` count from there, and add up the amounts of its open deals from step 3. If that list is not complete, give the count without an amount. The total of all open deals is in `by_state`, under `waiting`.
+
 ## Answer
 
-- **Open deals per stage:** count and amount, one line per currency.
+- **Open deals:** the total per currency, then count and amount per stage.
 - **Close date has passed:** deal, owner, amount, date.
 - **Quiet deals:** deal, owner, amount, date of the last activity.
 - Say how many deals you checked for activity, and how many are open in total.

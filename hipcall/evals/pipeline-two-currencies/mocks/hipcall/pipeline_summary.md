@@ -8,7 +8,7 @@ type: fixed
   {
    "stage_id": 1,
    "stage": "Negotiation",
-   "deals": 2,
+   "deals": 3,
    "amounts": [
     {
      "currency": "EUR",
@@ -17,12 +17,12 @@ type: fixed
     },
     {
      "currency": "GBP",
-     "deals": 1,
-     "amount": 12000
+     "deals": 2,
+     "amount": 42000
     }
    ],
    "open": 2,
-   "won": 0,
+   "won": 1,
    "lost": 0
   },
   {
@@ -46,9 +46,8 @@ type: fixed
    "lost": 0
   }
  ],
- "by_state": [
-  {
-   "state": "waiting",
+ "by_state": {
+  "waiting": {
    "deals": 4,
    "amounts": [
     {
@@ -62,9 +61,19 @@ type: fixed
      "amount": 20000
     }
    ]
+  },
+  "won": {
+   "deals": 1,
+   "amounts": [
+    {
+     "currency": "GBP",
+     "deals": 1,
+     "amount": 30000
+    }
+   ]
   }
- ],
- "total_deals": 4,
+ },
+ "total_deals": 5,
  "totals": [
   {
    "currency": "EUR",
@@ -73,8 +82,8 @@ type: fixed
   },
   {
    "currency": "GBP",
-   "deals": 2,
-   "amount": 20000
+   "deals": 3,
+   "amount": 50000
   }
  ]
 }
