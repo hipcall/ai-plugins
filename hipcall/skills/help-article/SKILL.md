@@ -1,6 +1,6 @@
 ---
 name: help-article
-description: Writes a help article as a draft in the user's own Hipcall knowledge base. Use when the user wants to write a help, FAQ or how-to article for their customers in Hipcall.
+description: Writes help articles and saves them as drafts in the user's own Hipcall knowledge base. Use whenever the user wants to write, add, save or publish a help, FAQ or how-to article in Hipcall, also when the text is already finished.
 ---
 
 # Write a help article
