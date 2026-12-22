@@ -1,0 +1,19 @@
+{
+  "record_type": "deal",
+  "record_id": 910,
+  "activities": [
+    {
+      "id": 9100,
+      "type": "note.created",
+      "occurred_at": "2026-12-12T11:00:00Z",
+      "actor": "Omar Haddad",
+      "names": {},
+      "payload": {}
+    }
+  ],
+  "next_cursor": null,
+  "tracked_since": "2026-11-04",
+  "excludes": [
+    "customer_written_text"
+  ]
+}

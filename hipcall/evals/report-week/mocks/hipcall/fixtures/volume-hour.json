@@ -1,0 +1,136 @@
+{
+  "period": "last_7_days",
+  "from": "2026-12-09T00:00:00",
+  "to": "2026-12-15T23:59:59",
+  "group_by": "hour",
+  "timezone": "Europe/London",
+  "series": [
+    {
+      "bucket": "2026-12-09T09:00:00",
+      "inbound": 3,
+      "outbound": 2,
+      "total": 5
+    },
+    {
+      "bucket": "2026-12-09T10:00:00",
+      "inbound": 7,
+      "outbound": 5,
+      "total": 12
+    },
+    {
+      "bucket": "2026-12-09T11:00:00",
+      "inbound": 3,
+      "outbound": 2,
+      "total": 5
+    },
+    {
+      "bucket": "2026-12-09T14:00:00",
+      "inbound": 2,
+      "outbound": 2,
+      "total": 4
+    },
+    {
+      "bucket": "2026-12-09T16:00:00",
+      "inbound": 1,
+      "outbound": 1,
+      "total": 2
+    },
+    {
+      "bucket": "2026-12-10T09:00:00",
+      "inbound": 4,
+      "outbound": 2,
+      "total": 6
+    },
+    {
+      "bucket": "2026-12-10T10:00:00",
+      "inbound": 7,
+      "outbound": 5,
+      "total": 12
+    },
+    {
+      "bucket": "2026-12-10T11:00:00",
+      "inbound": 4,
+      "outbound": 2,
+      "total": 6
+    },
+    {
+      "bucket": "2026-12-10T14:00:00",
+      "inbound": 2,
+      "outbound": 2,
+      "total": 4
+    },
+    {
+      "bucket": "2026-12-10T16:00:00",
+      "inbound": 2,
+      "outbound": 1,
+      "total": 3
+    },
+    {
+      "bucket": "2026-12-11T09:00:00",
+      "inbound": 3,
+      "outbound": 2,
+      "total": 5
+    },
+    {
+      "bucket": "2026-12-11T10:00:00",
+      "inbound": 7,
+      "outbound": 4,
+      "total": 11
+    },
+    {
+      "bucket": "2026-12-11T11:00:00",
+      "inbound": 3,
+      "outbound": 2,
+      "total": 5
+    },
+    {
+      "bucket": "2026-12-11T14:00:00",
+      "inbound": 2,
+      "outbound": 1,
+      "total": 3
+    },
+    {
+      "bucket": "2026-12-11T16:00:00",
+      "inbound": 1,
+      "outbound": 1,
+      "total": 2
+    },
+    {
+      "bucket": "2026-12-14T09:00:00",
+      "inbound": 6,
+      "outbound": 4,
+      "total": 10
+    },
+    {
+      "bucket": "2026-12-14T10:00:00",
+      "inbound": 12,
+      "outbound": 8,
+      "total": 20
+    },
+    {
+      "bucket": "2026-12-14T11:00:00",
+      "inbound": 6,
+      "outbound": 4,
+      "total": 10
+    },
+    {
+      "bucket": "2026-12-14T14:00:00",
+      "inbound": 4,
+      "outbound": 3,
+      "total": 7
+    },
+    {
+      "bucket": "2026-12-14T16:00:00",
+      "inbound": 3,
+      "outbound": 2,
+      "total": 5
+    },
+    {
+      "bucket": "2026-12-15T09:00:00",
+      "inbound": 8,
+      "outbound": 5,
+      "total": 13
+    }
+  ],
+  "total_calls": 150
+}

@@ -1,0 +1,22 @@
+{
+  "period": "last_7_days",
+  "from": "2026-12-09T00:00:00",
+  "to": "2026-12-15T23:59:59",
+  "group_by": "week",
+  "timezone": "Europe/London",
+  "series": [
+    {
+      "bucket": "2026-12-07T00:00:00",
+      "inbound": 51,
+      "outbound": 34,
+      "total": 85
+    },
+    {
+      "bucket": "2026-12-14T00:00:00",
+      "inbound": 39,
+      "outbound": 26,
+      "total": 65
+    }
+  ],
+  "total_calls": 150
+}

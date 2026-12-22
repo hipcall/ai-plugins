@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hipcall": {
+      "type": "http",
+      "url": "https://use.hipcall.com/mcp"
+    }
+  }
+}

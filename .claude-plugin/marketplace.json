@@ -1,0 +1,15 @@
+{
+  "name": "hipcall",
+  "owner": {
+    "name": "Hipcall",
+    "url": "https://www.hipcall.com"
+  },
+  "description": "Hipcall plugins for AI assistants.",
+  "plugins": [
+    {
+      "name": "hipcall",
+      "source": "./hipcall",
+      "description": "Work with your Hipcall calls, contacts, tasks and deals: daily call brief, call preparation, team report, pipeline review and help articles."
+    }
+  ]
+}
