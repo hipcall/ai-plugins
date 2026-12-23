@@ -2,8 +2,6 @@
 
 Connects your AI assistant to your [Hipcall](https://www.hipcall.com) account and teaches it five jobs.
 
-> **Preview:** this version is new and still being tested with real accounts. If something looks wrong, check it in Hipcall and tell us at [help.hipcall.com](https://help.hipcall.com).
-
 | Skill | Try asking |
 | --- | --- |
 | Daily call brief | "Who do I still need to call back?" |
@@ -20,6 +18,14 @@ You can also ask your own questions about your calls, contacts, companies, tasks
 - A Hipcall plan that includes API access.
 
 ## Install
+
+**Claude on the web and desktop**
+
+1. Open [Customize > Plugins](https://claude.ai/customize/plugins) and choose **Add > Add marketplace**.
+2. Enter `hipcall/ai-plugins` and add the Hipcall plugin.
+3. Open the plugin's **Connectors** tab, connect Hipcall and sign in.
+
+On a Team or Enterprise plan, an owner decides whether members can add marketplaces.
 
 **Claude Code**
 
