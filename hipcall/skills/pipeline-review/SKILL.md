@@ -8,7 +8,7 @@ description: Reviews open Hipcall deals by stage and finds the ones that need at
 ## Steps
 
 1. Call `pipeline_summary` without a period.
-2. Call `search_deals` with `state: waiting` and `expected_close_before` set to today. Leave out deals that close today.
+2. Call `search_deals` with `state: waiting`, `expected_close_before` set to today and `limit: 100`. Read at most 3 pages. Leave out deals that close today.
 3. Call `search_deals` with `state: waiting` and `limit: 100`. Results come newest first. Read at most 3 pages.
 4. Pick up to 10 of these deals that are not in step 2: the largest ones in each currency. For each, call `list_activities` with `record_type: deal`. Never make more than 10 of these calls.
 
@@ -16,10 +16,12 @@ A deal is **quiet** when it has no activity in the last 14 days. The feed starts
 
 **Amounts per stage:** in `pipeline_summary`, a stage's `amounts` include its won and lost deals. When a stage has any, use only its `open` count from there, and add up the amounts of its open deals from step 3. If that list is not complete, give the count without an amount. The total of all open deals is in `by_state`, under `waiting`.
 
+**Stages with the same name:** two pipelines can each have a stage with the same name. Match deals to stages by `stage_id`, keep such stages on separate lines, and say that they are different stages.
+
 ## Answer
 
 - **Open deals:** the total per currency, then count and amount per stage.
-- **Close date has passed:** deal, owner, amount, date.
+- **Close date has passed:** deal, owner, amount, date. If there are more than 10, give the number and the total per currency, then the 10 largest.
 - **Quiet deals:** deal, owner, amount, date of the last activity.
 - Say how many deals you checked for activity, and how many are open in total.
 

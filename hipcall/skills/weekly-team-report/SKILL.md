@@ -12,10 +12,17 @@ description: Reports a team's Hipcall calls for the last 7 days, with answered a
 
 Don't count calls yourself with `search_calls`.
 
+**The totals of step 1 are not the team's totals.** They leave out calls that aren't linked to an agent, usually incoming calls that nobody picked up. Work out:
+
+- all calls = `total_calls` from step 2
+- answered = the answered total from step 1
+- not answered = all calls minus answered
+- calls without an agent = all calls minus the calls total from step 1
+
 ## Answer
 
-- **Totals:** calls, answered, missed, and missed calls as a share of all calls.
-- **Per agent:** a table with calls, answered, missed, talk time and average talk time, in minutes and seconds.
+- **Totals:** calls, answered, not answered, and calls not answered as a share of all calls. Then the number of calls without an agent, if there are any, and that these are usually incoming calls that nobody picked up.
+- **Per agent:** a table with calls, answered, not answered, talk time and average talk time, in minutes and seconds.
 - **Busiest:** the busiest day and the busiest hours, with the timezone from the answer.
 
 ## Limits
@@ -24,6 +31,8 @@ Don't count calls yourself with `search_calls`.
 - The tools can't give the 7 days before. Don't claim a rise or a fall. If the user asks for a comparison, say it isn't available.
 - A missing day or hour means there were no calls.
 - Agents without calls don't appear.
+- "Not answered" includes outgoing calls that the other person didn't pick up. Say so, and don't call them missed calls.
+- If the user asks only about certain people, give their rows without team totals.
 - Don't call anyone the best or the worst. The numbers don't show working hours, leave or role.
 
 ## Rules
