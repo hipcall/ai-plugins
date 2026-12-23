@@ -24,6 +24,8 @@ Keep it short enough to read in one minute:
 
 There is no transcript here. Never describe what was said on a call unless a comment says it.
 
+If you find little, say what you found and since when. Never say that there were no other calls or that there is no earlier history: the activity feed starts on 4 November 2026, and you may not see everything.
+
 ## Rules
 
 - If more than one Hipcall connection offers these tools, use only one of them, also for reading. Use the account that the user named. If they didn't name one, list the connections by name, ask which one to use, and stop until they answer. Never mix accounts in one answer.
