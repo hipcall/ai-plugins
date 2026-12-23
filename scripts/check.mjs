@@ -91,6 +91,7 @@ function checkSkills(root, servers, problems) {
   // Fields that only appear in answers, so no input schema lists them.
   const answerFields = new Set(['by_state', 'callee_number', 'caller_number', 'has_more', 'last_modified'])
 
+  let shared
   for (const folder of readdirSync(join(root, 'skills'))) {
     const text = readFileSync(join(root, 'skills', folder, 'SKILL.md'), 'utf8')
     const header = frontmatter(text)
@@ -103,6 +104,11 @@ function checkSkills(root, servers, problems) {
     if ((header.description ?? '').length > MAX_DESCRIPTION) {
       problems.push(`the description of skills/${folder} is longer than ${MAX_DESCRIPTION} characters`)
     }
+    // Every skill ends with the same rules, so a rule can't be missing from one of them.
+    const rules = text.split('\n## Rules\n')[1]?.trim()
+    shared ??= rules
+    if (!rules) problems.push(`skills/${folder} has no "Rules" section`)
+    else if (rules !== shared) problems.push(`the rules of skills/${folder} differ from the other skills`)
     for (const [, word] of text.matchAll(/`([a-z]+(?:_[a-z]+)+)(?::[^`]*)?`/g)) {
       if (!tools.has(word) && !fields.has(word) && !answerFields.has(word)) {
         problems.push(`skills/${folder} uses "${word}", which is not a known tool or field`)

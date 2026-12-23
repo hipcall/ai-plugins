@@ -82,8 +82,17 @@ const cases = {
     ({ text }) => text(SKILL, (t) => t.replaceAll('`get_call`', '`fetch_call`')),
     'skills/call-prep uses "fetch_call", which is not a known tool or field'
   ],
+  'a skill has other rules than the rest': [
+    ({ text }) =>
+      text('skills/pipeline-review/SKILL.md', (t) => t.replace(/^- If more than one Hipcall connection.*\n/m, '')),
+    'the rules of skills/pipeline-review differ from the other skills'
+  ],
+  'a skill has no rules': [
+    ({ text }) => text('skills/pipeline-review/SKILL.md', (t) => t.replace('## Rules', '## Notes')),
+    'skills/pipeline-review has no "Rules" section'
+  ],
   'a file has private text': [
-    ({ text }) => text(SKILL, (t) => `${t}\nSee hq#12.\n`),
+    ({ text }) => text(SKILL, (t) => t.replace('\n## Rules\n', '\nSee hq#12.\n\n## Rules\n')),
     'skills/call-prep/SKILL.md contains a private issue number'
   ]
 }

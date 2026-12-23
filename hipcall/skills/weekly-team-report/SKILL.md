@@ -28,6 +28,7 @@ Don't count calls yourself with `search_calls`.
 
 ## Rules
 
+- If more than one Hipcall connection offers these tools, use only one of them, also for reading. Use the account that the user named. If they didn't name one, list the connections by name, ask which one to use, and stop until they answer. Never mix accounts in one answer.
 - Use only what the Hipcall tools return. Never guess a name, number, date or amount.
 - If a tool named here is not available, the user's Hipcall role or plan doesn't include it. Say which part is missing and that their Hipcall administrator can change it. Then finish the parts you can.
 - If no Hipcall tool is available at all, ask the user to connect Hipcall and sign in.
