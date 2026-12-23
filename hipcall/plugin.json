@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hipcall",
-  "version": "0.1.2",
+  "version": "1.0.0",
   "description": "Work with your Hipcall calls, contacts, tasks and deals: daily call brief, call preparation, team report, pipeline review and help articles.",
   "author": {
     "name": "Hipcall",
