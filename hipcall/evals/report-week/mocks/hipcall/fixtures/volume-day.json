@@ -25,9 +25,9 @@
     },
     {
       "bucket": "2026-12-14T00:00:00",
-      "inbound": 31,
+      "inbound": 49,
       "outbound": 21,
-      "total": 52
+      "total": 70
     },
     {
       "bucket": "2026-12-15T00:00:00",
@@ -36,5 +36,5 @@
       "total": 13
     }
   ],
-  "total_calls": 150
+  "total_calls": 168
 }
