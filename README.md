@@ -4,7 +4,7 @@ Plugins that connect AI assistants such as Claude and ChatGPT to [Hipcall](https
 
 | Plugin | What it does |
 | --- | --- |
-| [hipcall](hipcall) | Ask about your calls, contacts, tasks and deals, and draft help articles |
+| [hipcall](hipcall) | Ask about your calls, contacts and deals, manage your tasks, log customer feedback, and draft help articles |
 
 To install the `hipcall` plugin in Claude Code:
 

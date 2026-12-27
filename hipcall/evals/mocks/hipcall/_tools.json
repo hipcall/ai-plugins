@@ -115,7 +115,7 @@
       "name": "get_call"
     },
     {
-      "description": "Search the account's tasks, soonest due first.\n\n`status` is one of: open (not yet done), done, overdue (not done and past\nits due date). Filter by `contact_id` or `company_id` to see the tasks\nhanging off one record.\n\nEach result names its assignee and the contacts and companies it is linked\nto, so \"what is outstanding for Acme?\" is answerable in one call.\n\nTask comments are internal staff notes rather than customer-authored\ncontent; they are returned by `get_task`, not here.\n\n`count` is how many rows this page returned, not how many matched. When\n`has_more` is true there are further results — raise `offset` to reach them.",
+      "description": "Search the account's tasks, soonest due first.\n\n`status` is one of: open (not yet done), done, overdue (not done and past\nits due date). Filter by `contact_id` or `company_id` to see the tasks\nhanging off one record.\n\nEach result names its assignee and the contacts and companies it is linked\nto, so \"what is outstanding for Acme?\" is answerable in one call.\n\n`repeats` is the repeat rule in words, null for none.\n\nTask comments are internal staff notes rather than customer-authored\ncontent; they are returned by `get_task`, not here.\n\n`count` is how many rows this page returned, not how many matched. When\n`has_more` is true there are further results — raise `offset` to reach them.",
       "inputSchema": {
         "properties": {
           "assigned_user_id": {
@@ -392,7 +392,7 @@
       "name": "contact_activity_timeline"
     },
     {
-      "description": "Search the account's deals, newest first.\n\n`state` is one of: waiting (still open), won, lost. Filter by `company_id`\nor `contact_id` to see the pipeline for one record — this is how you answer\nquestions like \"which companies have no open deal?\".\n\nEach deal's `amount` is in its own `currency` (ISO-4217, e.g. TRY, USD).\nAlways report the currency with the amount, and never add or compare\namounts in different currencies: there is no conversion. `min_amount` and\n`max_amount` work only together with `currency`. Only when the account\nuses products: `mrr` and `arr` are the monthly and annual recurring revenue\nof a deal's recurring line items, net, in the same currency (null when it\nhas none); `get_deal` lists the lines. Otherwise both are absent.\n\n`kind` tells new business, renewals and upsells apart; `previous_deal_id`\nis the deal a renewal renews or an upsell grows, null when the user may not\nopen it (filter by it to list one deal's renewals and upsells). To find renewals coming up, filter\n`kind: renewal`, `state: waiting` and `expected_close_before`. Dates are\ncalendar days (YYYY-MM-DD). An upgrade or downgrade replaces the deal in\n`previous_deal_id`.\n\nA won deal's subscription may have an end (`ended_on`, its last day;\n`end_kind`: churn, downgrade, upgrade or renewal; `end_cause` for a churn:\nrequested or payment_failed). It stays won. `active_on` (a day) keeps the\nsubscriptions active that day — won, and no end or an end on or after it —\nwhich answers \"who were our customers on 1 December?\". `ended_after` /\n`ended_before` and `end_kind` filter the ends.\n\nEach result names its stage and assignee and lists the companies and\ncontacts it is linked to.\n\n`count` is how many rows this page returned, not how many matched. When\n`has_more` is true there are further results — raise `offset` to reach them.",
+      "description": "Search the account's deals, newest first.\n\n`state` is one of: waiting (still open), won, lost. Filter by `company_id`\nor `contact_id` to see the pipeline for one record — this is how you answer\nquestions like \"which companies have no open deal?\".\n\nEach deal's `amount` is in its own `currency` (ISO-4217, e.g. TRY, USD).\nAlways report the currency with the amount, and never add or compare\namounts in different currencies: there is no conversion. `min_amount` and\n`max_amount` work only together with `currency`. Only when the account\nuses products: `mrr` and `arr` are the monthly and annual recurring revenue\nof a deal's recurring line items, net, in the same currency (null when it\nhas none); `get_deal` lists the lines. Otherwise both are absent.\n\n`kind` tells new business, renewals and upsells apart; `previous_deal_id`\nis the deal a renewal renews, an upsell grows or a new-business deal\nrestarts, null when the user may not open it (filter by it to list one\ndeal's renewals, upsells and restarts). To find renewals coming up, filter\n`kind: renewal`, `state: waiting` and `expected_close_before`. Dates are\ncalendar days (YYYY-MM-DD). An upgrade or downgrade replaces the deal in\n`previous_deal_id`.\n\nA won deal's subscription may have an end (`ended_on`, its last day;\n`end_kind`: churn, downgrade, upgrade or renewal; `end_cause` for a churn:\nrequested or payment_failed). It stays won. `active_on` (a day) keeps the\nsubscriptions active that day — won, and no end or an end on or after it —\nwhich answers \"who were our customers on 1 December?\". `ended_after` /\n`ended_before` and `end_kind` filter the ends.\n\nEach result names its stage and assignee and lists the companies and\ncontacts it is linked to.\n\n`count` is how many rows this page returned, not how many matched. When\n`has_more` is true there are further results — raise `offset` to reach them.",
       "inputSchema": {
         "properties": {
           "active_on": {
@@ -642,7 +642,7 @@
       "name": "list_kb_articles"
     },
     {
-      "description": "Fetch one knowledge base article with its raw Markdown body, by `id` or by its\npublic `url`. Returns the published text, the working copy (unpublished changes)\nwhen there is one, whether a review is pending, `edit_goes_to` (where\nedit_kb_article would write: draft, working_copy or live) and `last_modified`,\nwhich you pass back to edit_kb_article so a person's newer edit is not\noverwritten. Images are `![alt](media:UUID)`, links to other articles\n`[](article:UUID)`. Use list_kb_articles to find an article by name.",
+      "description": "Fetch one knowledge base article with its raw Markdown body, by `id` or by its\npublic `url`. Returns the published text, the working copy (unpublished changes)\nwhen there is one, whether a review is pending, `edit_goes_to` (where\nedit_kb_article would write: draft, working_copy or live) and `last_modified`,\nwhich you pass back to edit_kb_article so a person's newer edit is not\noverwritten. Images are `![alt](media:UUID)`, links to other articles\n`[](article:<id>)` or `[](article:UUID)`; with empty text a link shows the\narticle's current name. Before writing a \"Related articles\" list at the end of an\narticle, pass `suggest_related: true`: the answer then has `related_suggestions`, up\nto three published articles of the same knowledge base that are close to this one\nand not linked in it yet. Use only those that help the reader. Use\nlist_kb_articles to find an article by name.",
       "inputSchema": {
         "properties": {
           "id": {
@@ -732,7 +732,7 @@
       "name": "create_kb_article"
     },
     {
-      "description": "Change an article's `name`, `description` or `body` (send only what changes; the\nbody is the whole Markdown text). Where it goes depends on the article: a draft is\nchanged in place; a published article in a knowledge base with revision tracking\ngets the text in its working copy, so readers keep seeing the published version\nuntil it is published. A published article in a knowledge base without revision\ntracking would change live: that needs `go_live: true` and publishing rights, and\nis refused otherwise. Pass `last_modified` from get_kb_article. The answer's\n`saved_to` says where the text went. `category_id` moves the article to another\ncategory of the same knowledge base (without `section_id` it leaves any section) and\n`section_id` to a section of its category (`null`: none); both are live at once and\nneed the mcp:content:structure scope and the right to change knowledge base settings.\nThe answer lists `warnings` (content checks): they never block the\nwrite; fix every one with severity `high` before submitting for review.",
+      "description": "Change an article's `name`, `description` or `body` (send only what changes; the\nbody is the whole Markdown text). Where it goes depends on the article: a draft is\nchanged in place; a published article in a knowledge base with revision tracking\ngets the text in its working copy, so readers keep seeing the published version\nuntil it is published. A published article in a knowledge base without revision\ntracking would change live: that needs `go_live: true` and publishing rights, and\nis refused otherwise. Pass `last_modified` from get_kb_article. The answer's\n`saved_to` says where the text went. `category_id` moves the article to another\ncategory of the same knowledge base (without `section_id` it leaves any section) and\n`section_id` to a section of its category (`null`: none); both are live at once and\nneed write access for the assistant and the right to change knowledge base settings.\nThe answer lists `warnings` (content checks): they never block the\nwrite; fix every one with severity `high` before submitting for review.",
       "inputSchema": {
         "properties": {
           "body": {
@@ -812,6 +812,618 @@
         "type": "object"
       },
       "name": "publish_kb_article"
+    },
+    {
+      "name": "get_task",
+      "description": "Fetch one task by `id`, with its comments, tags, assignee and the contacts,\ncompanies and deals it is linked to. A deal the user may not see is left out.\n\nUse after `search_tasks` when the user asks about one specific task. Do not\nloop it over search results — the search response already names the assignee\nand linked records.\n\n`repeats` is the repeat rule in words, null for none; `next_due_at` is when\nthe next task is due if this one is completed now.\n\nComments are internal staff notes written by your colleagues, not messages\nfrom customers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "create_task",
+      "description": "Create a task for the user or a colleague. It is saved at once. Without\n`assign_to_user_id` it is the user's own task; a colleague is notified.\n\nTake ids from `list_users`, `list_metadata`, `search_contacts`,\n`search_companies` and `search_deals`. The first id of a list is the main\none. Tell the user the due time from `due_at_local`. After an unclear\nanswer look with `search_tasks` before you try again, or there will be two.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Markdown."
+          },
+          "due_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Date and time, e.g. 2026-12-28T15:00 in the user's time zone, or with an offset. A date alone is refused: ask for a time."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "assign_to_user_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "A user id; null for nobody."
+          },
+          "task_list_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "From list_metadata task_lists."
+          },
+          "tag_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 50,
+            "description": "From list_metadata tags, used_for task."
+          },
+          "contact_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 50,
+            "description": "From search_contacts."
+          },
+          "company_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 50,
+            "description": "From search_companies."
+          },
+          "deal_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 50,
+            "description": "From search_deals."
+          },
+          "repeat": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Creates the next task when this one is completed. Needs due_at. End it with ends_on or max_tasks, not both.",
+            "properties": {
+              "every": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "week",
+                  "month",
+                  "year"
+                ]
+              },
+              "interval": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "weekdays": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "fri",
+                    "mon",
+                    "sat",
+                    "sun",
+                    "thu",
+                    "tue",
+                    "wed"
+                  ]
+                },
+                "description": "Only with every: week. Default: the day of due_at."
+              },
+              "ends_on": {
+                "type": "string",
+                "description": "Last day, e.g. 2027-06-30."
+              },
+              "max_tasks": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "every"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "update_task",
+      "description": "Change a task by `id`: name, description, due time, priority, assignee,\ntask list, tags, linked records or repeat. Send only what changes; null\nclears a field, stops the repeat, and clearing `due_at` stops it too. Moving\n`due_at` moves only this task: to move the ones after it, send `repeat` too.\n`repeat` replaces the whole rule, its end included, so start from the\n`repeat` that `get_task` returns.\n\nA list such as `contact_ids` or `tag_ids` replaces the old one, so read the\ntask with `get_task` first and send the ids that stay as well. Linked deals\nthe user may not see stay linked. Tell the user the due time from\n`due_at_local`. Do not use this to complete or reopen a task: that is\n`complete_task` and `reopen_task`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Markdown."
+          },
+          "due_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Date and time, e.g. 2026-12-28T15:00 in the user's time zone, or with an offset. A date alone is refused: ask for a time."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "assign_to_user_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "A user id; null for nobody."
+          },
+          "task_list_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "From list_metadata task_lists."
+          },
+          "tag_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 50,
+            "description": "From list_metadata tags, used_for task."
+          },
+          "contact_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 50,
+            "description": "From search_contacts."
+          },
+          "company_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 50,
+            "description": "From search_companies."
+          },
+          "deal_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 50,
+            "description": "From search_deals."
+          },
+          "repeat": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Creates the next task when this one is completed. Needs due_at. End it with ends_on or max_tasks, not both.",
+            "properties": {
+              "every": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "week",
+                  "month",
+                  "year"
+                ]
+              },
+              "interval": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "weekdays": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "fri",
+                    "mon",
+                    "sat",
+                    "sun",
+                    "thu",
+                    "tue",
+                    "wed"
+                  ]
+                },
+                "description": "Only with every: week. Default: the day of due_at."
+              },
+              "ends_on": {
+                "type": "string",
+                "description": "Last day, e.g. 2027-06-30."
+              },
+              "max_tasks": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "every"
+            ],
+            "additionalProperties": false
+          },
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "complete_task",
+      "description": "Mark a task as done by `id`. A repeating task creates its next one; the\nanswer names the next open one in `next_task`, if the user may see it. A task that was done already stays as it is\nand answers `already_done: true`.\n\nUse `reopen_task` to undo it. The next task that was created stays.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "reopen_task",
+      "description": "Open a done task again by `id`. A task that is open already stays as it is\nand answers `already_open: true`. When a repeating task was completed, the\nnext task it created stays, and reopening does not bring the repeat back to\nthe old one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "list_users",
+      "description": "The people who work in this account, with their extension and teams, and for a user\nadministrator also email, owner and roles. Use it to turn a colleague's name into a user\nid or extension, or to find who is in no team.\n\nSuspended users are left out unless you ask for them. Not for how many calls somebody\ntook (`agent_performance_summary`) and not for customers (`search_contacts`).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Part of the name; for a user administrator also of the email."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "suspended",
+              "all"
+            ],
+            "description": "Default active."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Default 25, at most 100."
+          },
+          "offset": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "list_metadata",
+      "description": "List the account's configured reference data. One of: sectors, sources, life_cycles, employee_sizes, dispositions, tags, teams, extensions, numbers, greetings, contact_custom_fields, company_custom_fields, deal_custom_fields, knowledge_bases, idea_statuses, idea_topics, task_lists.\n\nCall this first whenever a question mentions a named category — a\ndisposition, a life cycle, a source, a team, a tag — so you can map the name\nthe user said to the id the other tools expect. These lists are small and\nchange rarely, so one call near the start of a conversation usually serves\nthe whole conversation.\n\nUse `knowledge_bases` before `search_knowledge` when you need to restrict a\nsearch to particular knowledge bases (`content_ids`) or want to know which\nlanguages the documentation exists in.\n\n`idea_statuses` and `idea_topics` give the feedback board's status keys and\ntopic ids for the idea tools.\n\n`tags` say in `used_for` which records they belong to; `task_lists` are for\nthe task tools.\n\nFor how a team, number or greeting is set up, call `list_teams`, `list_numbers`\nor `list_greetings`.\n\nDo not call this to look up a contact, company, call, task or deal; those\nhave their own search tools.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "sectors",
+              "sources",
+              "life_cycles",
+              "employee_sizes",
+              "dispositions",
+              "tags",
+              "teams",
+              "extensions",
+              "numbers",
+              "greetings",
+              "contact_custom_fields",
+              "company_custom_fields",
+              "deal_custom_fields",
+              "knowledge_bases",
+              "idea_statuses",
+              "idea_topics",
+              "task_lists"
+            ],
+            "description": "Which reference list to return."
+          }
+        },
+        "required": [
+          "type"
+        ]
+      }
+    },
+    {
+      "name": "search_ideas",
+      "description": "Find feedback ideas (feature requests, bugs, feedback) on the account's\nfeedback board by text, status key, type, topic, voters' company or\nwhether it has an issue link; sorted by votes (default), newest or recently updated. Returns a\nshort form of each idea with its vote count. Use list_metadata\nidea_statuses / idea_topics to turn a status or topic name into its key\nor id. Do not use this to read one idea you already have an id for — use\nget_idea.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Words in the title."
+          },
+          "status": {
+            "type": "string",
+            "description": "Status key, e.g. planned."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "feature",
+              "bug",
+              "feedback"
+            ]
+          },
+          "topic_id": {
+            "type": "integer"
+          },
+          "company_id": {
+            "type": "integer",
+            "description": "A voter's company."
+          },
+          "has_issue": {
+            "type": "boolean",
+            "description": "Has an issue link."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "votes",
+              "newest",
+              "updated"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_idea",
+      "description": "Read one feedback idea by id: its title, description, status, topic, votes,\nissue link and page_url (the portal page it was sent from), the 20 latest\ncomments and internal team notes (marked internal: true; customers never\nsee those), the ids of linked support tickets, and the companies whose\ncontacts voted for it most (top 10). Use search_ideas first when you only\nhave words, not an id. For the full list of voters use list_idea_voters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "create_idea",
+      "description": "Add a new idea to the feedback board on the team's behalf, e.g. from a\ncustomer's call or ticket. Give contact_id only when the customer agreed to\nshare the idea: they become its author on the public board (first name and\ncompany), get the first vote and follow it. Give ticket_id to link the\nticket. The idea starts \"under review\". Search\nfirst with search_ideas: when a similar idea exists, add a vote with\nadd_idea_vote instead of creating a duplicate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "body": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "feature",
+              "bug",
+              "feedback"
+            ]
+          },
+          "topic_id": {
+            "type": "integer"
+          },
+          "contact_id": {
+            "type": "integer",
+            "description": "Customer who asked for it and agreed to share it; becomes the idea's author on the board."
+          },
+          "ticket_id": {
+            "type": "integer",
+            "description": "Ticket to link."
+          }
+        },
+        "required": [
+          "title",
+          "type"
+        ]
+      }
+    },
+    {
+      "name": "add_idea_vote",
+      "description": "Record a vote for a feedback idea on a customer contact's behalf, e.g.\nwhen they asked for it on a call; the contact also follows the idea. A\nsecond vote from the same contact changes nothing. Find the contact with\nsearch_contacts first. Do not use it to create the idea — create_idea\ntakes contact_id for that.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "contact_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "contact_id"
+        ]
+      }
+    },
+    {
+      "name": "add_idea_comment",
+      "description": "Add a comment to a feedback idea as the team. internal: true makes it a\nnote only the team sees; otherwise customers on the board see it, and\nofficial: true marks it as the team's official answer and emails the\nidea's followers. Use an internal note\nfor context such as which customers asked. Do not use it to announce a\nstatus change — change_idea_status carries its own message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "body": {
+            "type": "string"
+          },
+          "internal": {
+            "type": "boolean"
+          },
+          "official": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "link_idea_ticket",
+      "description": "Link a support ticket (by ticket id) to a feedback idea, so the team sees\nwhich tickets asked for it; the ticket page then shows the idea. Linking\ntwice changes nothing. It does not add a vote — use add_idea_vote with the\nticket's contact for that.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "ticket_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "change_idea_status",
+      "description": "Change a feedback idea's status (a status key such as planned,\nin_progress, done or declined; list_metadata idea_statuses lists them),\nwith an optional public message shown on the board. notify_followers is\nrequired: true emails every follower of the idea, so ask the user before\nsetting it to true. Do not use it to merge duplicates (merge_ideas).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "description": "Status key."
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "notify_followers": {
+            "type": "boolean",
+            "description": "Emails every follower when true. Ask the user first."
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "notify_followers"
+        ]
+      }
+    },
+    {
+      "name": "merge_ideas",
+      "description": "Merge a duplicate feedback idea into the one to keep: the duplicate's\nvotes and followers move to the target (a contact on both counts once) and\nthe duplicate is declined and points at the target. The duplicate's\nfollowers get an email. This cannot be undone,\nso confirm the pair with the user first. Do not use it for ideas that are\nmerely related.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "duplicate_id": {
+            "type": "integer"
+          },
+          "target_id": {
+            "type": "integer",
+            "description": "The idea to keep."
+          }
+        },
+        "required": [
+          "duplicate_id",
+          "target_id"
+        ]
+      }
+    },
+    {
+      "name": "delete_idea",
+      "description": "Permanently delete a feedback idea: it disappears from the board and the\nteam list at once and is removed for good a few seconds later, with its\nvotes, followers and comments. It cannot be restored. Nobody is notified. Only for test ideas, spam and mistakes; merge\nduplicates with merge_ideas and decline the rest with change_idea_status.\nConfirm the idea with the user first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
     }
   ]
 }
