@@ -1,7 +1,7 @@
 {
   "name": "hipcall",
-  "version": "1.0.0",
-  "description": "Work with your Hipcall calls, contacts, tasks and deals: daily call brief, call preparation, team report, pipeline review and help articles.",
+  "version": "1.1.0",
+  "description": "Work with your Hipcall calls, contacts, tasks and deals: daily call brief, call preparation, follow-up tasks, task review, team report, pipeline review, customer feedback and help articles.",
   "author": {
     "name": "Hipcall",
     "url": "https://www.hipcall.com"

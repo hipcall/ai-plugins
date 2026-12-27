@@ -9,7 +9,7 @@
     {
       "name": "hipcall",
       "source": "./hipcall",
-      "description": "Work with your Hipcall calls, contacts, tasks and deals: daily call brief, call preparation, team report, pipeline review and help articles."
+      "description": "Work with your Hipcall calls, contacts, tasks and deals: daily call brief, call preparation, follow-up tasks, task review, team report, pipeline review, customer feedback and help articles."
     }
   ]
 }

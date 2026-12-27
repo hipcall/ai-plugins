@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hipcall",
-  "version": "1.0.0",
-  "description": "Work with your Hipcall calls, contacts, tasks and deals: daily call brief, call preparation, team report, pipeline review and help articles.",
+  "version": "1.1.0",
+  "description": "Work with your Hipcall calls, contacts, tasks and deals: daily call brief, call preparation, follow-up tasks, task review, team report, pipeline review, customer feedback and help articles.",
   "author": {
     "name": "Hipcall",
     "url": "https://www.hipcall.com"
@@ -14,8 +14,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Hipcall",
-        "shortDescription": "Calls, contacts and deals",
-        "longDescription": "Connect your Hipcall account and ask about your calls, contacts, tasks and deals. See who you need to call back, prepare for a call, report on your team's last 7 days, review your pipeline, and draft help articles. You see only what your Hipcall user is allowed to see.",
+        "shortDescription": "Calls, tasks and deals",
+        "longDescription": "Connect your Hipcall account and ask about your calls, contacts, tasks and deals. See who you need to call back, prepare for a call, report on your team's last 7 days and review your pipeline. Turn a call into follow-up tasks, clean up your task list, log what customers ask for on your feedback board, and draft help articles. The assistant shows you what it will save and asks first. It sees and changes only what your Hipcall user is allowed to.",
         "developerName": "Hipcall",
         "category": "Productivity",
         "websiteURL": "https://www.hipcall.com",
@@ -24,7 +24,7 @@
         "defaultPrompt": [
           "Who do I need to call back today?",
           "Prepare me for my call with a customer.",
-          "How did my team do on the phone in the last 7 days?"
+          "Create the follow-ups from my last call."
         ],
         "brandColor": "#025196",
         "composerIcon": "./assets/logo.png",
