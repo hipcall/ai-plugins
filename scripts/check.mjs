@@ -89,7 +89,10 @@ function checkSkills(root, servers, problems) {
   const tools = new Set(known.map((tool) => tool.name))
   const fields = new Set(known.flatMap((tool) => Object.keys(tool.inputSchema.properties ?? {})))
   // Fields that only appear in answers, so no input schema lists them.
-  const answerFields = new Set(['by_state', 'callee_number', 'caller_number', 'has_more', 'last_modified', 'total_calls'])
+  const answerFields = new Set([
+    'agent_user_id', 'by_state', 'callee_number', 'caller_number', 'due_at_local',
+    'has_more', 'last_modified', 'next_task', 'total_calls'
+  ])
 
   let shared
   for (const folder of readdirSync(join(root, 'skills'))) {
