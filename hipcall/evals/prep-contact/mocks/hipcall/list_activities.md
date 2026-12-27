@@ -29,6 +29,18 @@ type: fixed
     "direction": "outbound",
     "answered": true
    }
+  },
+  {
+   "id": 9000,
+   "type": "call",
+   "occurred_at": "2026-12-14T10:05:00Z",
+   "actor": "Emma Clarke",
+   "names": {},
+   "payload": {
+    "call_id": 101,
+    "direction": "inbound",
+    "answered": false
+   }
   }
  ],
  "next_cursor": null,

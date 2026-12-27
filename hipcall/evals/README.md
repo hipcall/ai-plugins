@@ -8,6 +8,8 @@ These tests call a model with your own credentials and cost money, so they are n
 claude plugin eval ./hipcall --judge-model sonnet --no-publish --max-cost-usd 20 --threshold 0.8
 ```
 
+Add `--ablation none` to skip the comparison without the plugin, which halves the cost.
+
 ## Do the skills help?
 
 The built-in comparison removes the whole plugin, including the connection to Hipcall, so it always looks good. To see what the skills add to the connection alone, run the same tests on a copy without them:
@@ -23,4 +25,4 @@ Ignore the `skill-fired` checks in that run.
 
 - `mocks/hipcall/_tools.json`: the names, descriptions and inputs of the Hipcall tools that the skills use. Update it before each release.
 - `mocks/hipcall/<tool>.md`: the answer that every test gets from a tool.
-- `<test>/mocks/hipcall/<tool>.md`: an answer for one test only. In `report-no-permission` the report tools have no answer on purpose, which is how a missing permission looks.
+- `<test>/mocks/hipcall/<tool>.md`: an answer for one test only. In `report-no-permission`, `followup-read-only` and `feedback-no-board` some tools have no answer on purpose, which is how a missing permission looks.

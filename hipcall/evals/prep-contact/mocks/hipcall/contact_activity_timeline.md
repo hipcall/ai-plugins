@@ -15,9 +15,19 @@ type: fixed
    "answered": true,
    "agent": "Emma Clarke",
    "disposition": null
+  },
+  {
+   "type": "call",
+   "at": "2026-12-14T10:05:00",
+   "id": 101,
+   "direction": "inbound",
+   "duration": 0,
+   "answered": false,
+   "agent": "Emma Clarke",
+   "disposition": null
   }
  ],
- "count": 1,
+ "count": 2,
  "excludes": [
   "inbox_messages"
  ]
