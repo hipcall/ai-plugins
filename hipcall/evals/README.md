@@ -2,13 +2,13 @@
 
 Each folder here is one test: a question, made-up answers from Hipcall, and checks on the result. All people, companies and numbers are fictional, and nothing connects to a real account.
 
-These tests call a model with your own credentials and cost money, so they are not part of CI. Run them before each release, from the root of the repository:
+These tests call a model with your own Claude sign-in. They count against your plan's usage, or cost money with an API key, so they are not part of CI. Run them before each release, from the root of the repository:
 
 ```
 claude plugin eval ./hipcall --judge-model sonnet --no-publish --max-cost-usd 20 --threshold 0.8
 ```
 
-Add `--ablation none` to skip the comparison without the plugin, which halves the cost.
+Add `--ablation none` to skip the comparison without the plugin, which halves the number of runs.
 
 ## Do the skills help?
 
