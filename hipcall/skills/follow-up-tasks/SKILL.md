@@ -1,6 +1,6 @@
 ---
 name: follow-up-tasks
-description: Creates Hipcall tasks from a call, a meeting or the user's notes, with an owner and a due time, linked to the customer. Use when the user wants a follow-up, a reminder, a to-do or a repeating task saved in Hipcall.
+description: Creates Hipcall tasks from a call, a meeting or the user's notes, with an owner and a due time, linked to the customer. Use when the user asks for follow-ups after a call, or asks to save a task or reminder in Hipcall, also a repeating one. Not for to-do lists that have nothing to do with Hipcall.
 ---
 
 # Create follow-up tasks

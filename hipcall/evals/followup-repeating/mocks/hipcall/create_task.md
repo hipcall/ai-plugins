@@ -35,7 +35,12 @@ expect:
    }
   ],
   "companies": [],
-  "deals": [],
+  "deals": [
+   {
+    "id": 801,
+    "name": "Northgate Dental phones"
+   }
+  ],
   "tags": [],
   "tag_ids": [],
   "created_at": "2026-12-15T09:31:00Z"
